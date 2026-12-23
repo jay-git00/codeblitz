@@ -11,6 +11,7 @@ const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
 
     const navLinks = [
+        { name: "Today", href: "/today", icon: <Code2 className="w-4 h-4" /> },
         { name: "Product", href: "/product", icon: <LayoutDashboard className="w-4 h-4" /> },
         { name: "Practice", href: "/practice", icon: <Code2 className="w-4 h-4" /> },
         { name: "Calendar", href: "/calendar", icon: <Calendar className="w-4 h-4" /> },

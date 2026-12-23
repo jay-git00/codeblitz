@@ -33,14 +33,14 @@ export default function Home() {
               </div>
 
               <h1 className="text-6xl md:text-8xl font-black font-outfit tracking-tighter leading-none">
-                Dominate <br />
+                Know what to <br />
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-300 to-purple-400">
-                  Every Contest.
+                  solve next.
                 </span>
               </h1>
 
               <p className="max-w-xl text-xl text-slate-400 leading-relaxed font-inter">
-                Practise competitive programming: browse Codeforces problems, check contest dates and work through starter ladders. <Link href="/product" className="text-indigo-400 underline">Read the product thinking behind it.</Link>
+                Enter your Codeforces handle and get three problems picked for your level and weakest topic. <Link href="/product" className="text-indigo-400 underline">Why CodeBlitz is different</Link>
               </p>
 
               <div className="flex flex-wrap items-center gap-6 pt-4">
@@ -54,10 +54,10 @@ export default function Home() {
                   </Link>
                 ) : (
                   <Link
-                    href="/auth/signup"
+                    href="/today"
                     className="px-10 py-5 rounded-2xl bg-white text-slate-950 font-black hover:scale-105 transition-all shadow-2xl shadow-white/10 flex items-center gap-3"
                   >
-                    Join CodeBlitz
+                    Get today's 3
                     <ArrowRight className="w-5 h-5" />
                   </Link>
                 )}
@@ -90,8 +90,8 @@ export default function Home() {
       <section className="py-32 bg-[#020617]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-24">
-            <h2 className="text-4xl md:text-6xl font-bold font-outfit mb-6">Designed for the <br /> <span className="text-indigo-500">1% of coders.</span></h2>
-            <p className="text-xl text-slate-400">We&apos;ve removed all the noise so you can focus on what matters: solving problems and winning contests.</p>
+            <h2 className="text-4xl md:text-6xl font-bold font-outfit mb-6">Built for students <br /> <span className="text-indigo-500">with one hour.</span></h2>
+            <p className="text-xl text-slate-400">Less time choosing, more time solving.</p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">

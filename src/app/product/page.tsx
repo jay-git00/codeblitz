@@ -1,47 +1,49 @@
 import Link from "next/link";
 
-export const metadata = { title: "CodeBlitz | Product case study" };
+export const metadata = { title: "CodeBlitz | Why it exists" };
 
-const decisions = [
-    ["Removed made-up stats", "A new user who spots one fake number stops trusting every real one.", "The home page and dashboard look emptier."],
-    ["Removed Google and GitHub sign-in", "A button that fails is worse than no button. Email sign-up already works.", "Sign-up takes a few more seconds."],
-    ["Show only the Codeforces problem list", "One source that is real beats several that show a single sample problem.", "No LeetCode or AtCoder coverage for now."],
-    ["Open only the beginner ladder", "Marking the rest as coming soon is clearer than repeating the same problems.", "Intermediate users have less to do."],
+const compare = [
+    ["Codeforces", "Huge problem set and rated contests", "Choosing from thousands of problems is on you"],
+    ["LeetCode", "Interview-style practice and a daily question", "Built around its own problems, not your Codeforces history"],
+    ["CodeChef", "Contests and learning paths", "A separate place with its own progress"],
+    ["CodeBlitz", "Three problems picked from your Codeforces history", "A focused layer on top, not another judge"],
+];
+
+const principles = [
+    ["Decide less, solve more", "Three choices, not three thousand. Opening the app should lead straight to a problem."],
+    ["Right level, every day", "A warm-up to start, a focus problem on your weakest topic, and a stretch to grow."],
+    ["Value before sign-up", "Type your handle and get your plan. No account, no setup."],
+    ["Progress you can trust", "Solved marks, streak and rating come from your real Codeforces record."],
 ];
 
 const roadmap = [
-    ["Now", "Link a Codeforces handle to show real solved count and streak", "High impact: answers “am I improving?”. Medium effort."],
-    ["Next", "Suggest three problems just above the user’s rating, from weak topics", "High impact: answers “what should I solve next?”. Medium effort."],
-    ["Later", "Contest reminders, more ladders, friends leaderboard", "Useful only once people return weekly."],
+    ["Now", "Today's 3: a daily plan from your own history"],
+    ["Next", "A weekly view of which topics are improving"],
+    ["Later", "Study groups that share a daily set, and contest reminders"],
 ];
 
 const metrics = [
-    ["North star", "Weekly users who solve at least one problem they opened from CodeBlitz"],
-    ["Activation", "New users who open a problem in their first session"],
-    ["Retention", "Users who come back in week 2"],
-    ["Guardrail", "Sign-up completion, so new steps do not push people away"],
+    ["North star", "Students who solve at least one recommended problem each week"],
+    ["First-visit win", "New visitors who open a recommended problem"],
+    ["Habit", "Students who come back the following week"],
 ];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
     return (
-        <section className="mb-12">
+        <section className="mb-14">
             <h2 className="text-2xl font-bold font-outfit mb-4">{title}</h2>
-            <div className="text-slate-300 leading-relaxed space-y-3">{children}</div>
+            {children}
         </section>
     );
 }
 
-function Rows({ rows }: { rows: string[][] }) {
+function Cards({ rows }: { rows: string[][] }) {
     return (
-        <div className="space-y-3">
-            {rows.map(([head, ...rest]) => (
+        <div className="grid sm:grid-cols-2 gap-3">
+            {rows.map(([head, body]) => (
                 <div key={head} className="p-5 rounded-2xl bg-slate-900/40 border border-white/5">
-                    <p className="font-bold text-white">{head}</p>
-                    {rest.map((line, i) => (
-                        <p key={line} className="text-sm text-slate-400 mt-1">
-                            {rest.length === 2 && i === 1 ? `Trade-off: ${line}` : line}
-                        </p>
-                    ))}
+                    <p className="font-bold">{head}</p>
+                    <p className="text-sm text-slate-400 mt-1">{body}</p>
                 </div>
             ))}
         </div>
@@ -50,42 +52,33 @@ function Rows({ rows }: { rows: string[][] }) {
 
 export default function ProductPage() {
     return (
-        <div className="pt-28 pb-20 px-4 max-w-3xl mx-auto">
-            <h1 className="text-4xl font-bold font-outfit mb-3">How I think about CodeBlitz</h1>
-            <p className="text-slate-400 mb-12">A short product case study. Ideas marked as hypotheses have not been tested with users yet.</p>
+        <div className="pt-28 pb-20 px-4 max-w-4xl mx-auto">
+            <h1 className="text-4xl md:text-6xl font-black font-outfit tracking-tight mb-4">Know what to solve next.</h1>
+            <p className="text-xl text-slate-300 mb-6 max-w-2xl">CodeBlitz turns your Codeforces history into a three-problem plan for today.</p>
+            <Link href="/today" className="inline-block mb-16 px-6 py-3 rounded-2xl bg-indigo-600 font-bold hover:bg-indigo-500">Get your 3 problems</Link>
 
-            <Section title="Who it is for">
-                <p>A college student who has started competitive programming and practises a few times a week, often before placements.</p>
+            <Section title="The student we build for">
+                <p className="text-slate-300 leading-relaxed">You practise between classes, often with placements in mind. You have an hour, not an evening. The hard part is not finding problems. It is knowing which one is worth that hour.</p>
             </Section>
 
-            <Section title="The problem (hypothesis)">
-                <p>Problems and contest dates are easy to find. Deciding what to do today is not. With thousands of problems and no clear next step, beginners pick at random, stall and stop.</p>
+            <Section title="Where CodeBlitz fits">
+                <div className="rounded-2xl border border-white/5 overflow-x-auto">
+                    <table className="w-full text-left text-sm">
+                        <thead className="bg-white/5"><tr><th className="p-4">Platform</th><th className="p-4">Great at</th><th className="p-4">What it means for you</th></tr></thead>
+                        <tbody className="divide-y divide-white/5">
+                            {compare.map(([name, good, gap]) => (
+                                <tr key={name} className={name === "CodeBlitz" ? "bg-indigo-500/10" : ""}>
+                                    <td className="p-4 font-bold">{name}</td><td className="p-4 text-slate-300">{good}</td><td className="p-4 text-slate-400">{gap}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             </Section>
 
-            <Section title="Product bet (hypothesis)">
-                <p>If CodeBlitz gives a student one clear next problem at the right level, they will practise more often than with a long filterable list.</p>
-            </Section>
-
-            <Section title="Decisions and trade-offs">
-                <Rows rows={decisions} />
-            </Section>
-
-            <Section title="Roadmap">
-                <Rows rows={roadmap.map(([when, what, why]) => [`${when}: ${what}`, why])} />
-            </Section>
-
-            <Section title="How I would measure it">
-                <Rows rows={metrics} />
-                <p className="text-sm text-slate-500">These are not tracked yet.</p>
-            </Section>
-
-            <Section title="What I would test first">
-                <p>Interview five to eight students about how they chose their last three problems. If choosing is not a real pain, change the bet before building recommendations.</p>
-            </Section>
-
-            <Link href="/practice" className="inline-block px-6 py-3 rounded-2xl bg-indigo-600 font-bold hover:bg-indigo-500">
-                Try the product
-            </Link>
+            <Section title="Product principles"><Cards rows={principles} /></Section>
+            <Section title="Strategy"><Cards rows={roadmap} /></Section>
+            <Section title="What success looks like"><Cards rows={metrics} /></Section>
         </div>
     );
 }
