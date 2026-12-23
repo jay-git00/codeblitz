@@ -8,7 +8,6 @@ export default function LadderPage() {
             title: "Beginner's Ascent",
             description: "Master the basics of implementation and logic. For ratings 800 - 1000.",
             problems: 50,
-            completed: 12,
             color: "from-green-500 to-emerald-600",
             icon: <Star className="w-5 h-5" />,
         },
@@ -17,16 +16,15 @@ export default function LadderPage() {
             title: "Apprentice Path",
             description: "Dive into basic data structures and math. For ratings 1000 - 1200.",
             problems: 75,
-            completed: 0,
             color: "from-blue-500 to-indigo-600",
             icon: <Trophy className="w-5 h-5" />,
+            locked: true,
         },
         {
             id: "specialist",
             title: "Specialist Sprint",
             description: "Advanced graph algorithms and DP techniques. For ratings 1200 - 1400.",
             problems: 100,
-            completed: 0,
             color: "from-purple-500 to-pink-600",
             icon: <Trophy className="w-5 h-5" />,
             locked: true,
@@ -61,32 +59,19 @@ export default function LadderPage() {
                                     {ladder.locked && <Lock className="w-4 h-4 text-slate-500" />}
                                 </div>
                                 <p className="text-slate-400 mb-6 max-w-lg">{ladder.description}</p>
-
-                                <div className="space-y-2">
-                                    <div className="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
-                                        <span>Progress: {ladder.completed}/{ladder.problems} Solved</span>
-                                        <span>{Math.round((ladder.completed / ladder.problems) * 100)}%</span>
-                                    </div>
-                                    <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                                        <div
-                                            className={`h-full bg-gradient-to-r ${ladder.color} transition-all duration-500`}
-                                            style={{ width: `${(ladder.completed / ladder.problems) * 100}%` }}
-                                        />
-                                    </div>
-                                </div>
                             </div>
 
                             <div className="flex-shrink-0">
                                 {ladder.locked ? (
                                     <button className="px-8 py-3 rounded-2xl bg-slate-800 text-slate-500 font-bold cursor-not-allowed">
-                                        Locked
+                                        Coming soon
                                     </button>
                                 ) : (
                                     <Link
                                         href={`/ladder/${ladder.id}`}
                                         className="flex items-center gap-2 px-8 py-3 rounded-2xl bg-white text-slate-950 font-bold hover:bg-slate-200 transition-all shadow-xl shadow-white/5"
                                     >
-                                        Continue
+                                        Start
                                         <ChevronRight className="w-4 h-4" />
                                     </Link>
                                 )}
@@ -100,7 +85,7 @@ export default function LadderPage() {
                 <h4 className="text-xl font-bold mb-4 font-outfit">How do ladders work?</h4>
                 <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">
                     Each ladder is a curated selection of problems from platforms like Codeforces and AtCoder.
-                    Complete one level to unlock the next. Your progress is automatically synced with your global solving streak.
+                    Only the beginner ladder is available so far.
                 </p>
             </div>
         </div>

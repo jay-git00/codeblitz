@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Code2, Calendar, Trophy, Zap, Star, Shield, LayoutGrid, Sparkles } from "lucide-react";
+import { ArrowRight, Code2, Calendar, Zap, Star, Shield, LayoutGrid, Sparkles } from "lucide-react";
 import { useSession } from "next-auth/react";
 
 export default function Home() {
@@ -40,7 +40,7 @@ export default function Home() {
               </h1>
 
               <p className="max-w-xl text-xl text-slate-400 leading-relaxed font-inter">
-                The most advanced competitive programming platform for training, tracking, and triumphing. Curated problems, real-time schedules, and structured ladders.
+                Practise competitive programming: browse Codeforces problems, check contest dates and work through starter ladders.
               </p>
 
               <div className="flex flex-wrap items-center gap-6 pt-4">
@@ -80,36 +80,8 @@ export default function Home() {
                   className="object-cover scale-110 hover:scale-100 transition-transform duration-[2s]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-tr from-[#020617]/60 to-transparent" />
-
-                {/* Floating Card */}
-                <div className="absolute bottom-8 left-8 right-8 p-6 rounded-3xl bg-white/10 backdrop-blur-2xl border border-white/20">
-                  <div className="flex items-center gap-4 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-green-500 flex items-center justify-center">
-                      <Trophy className="text-white w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-white">Daily Milestone</h4>
-                      <p className="text-xs text-slate-300">3 Problems Solved Today</p>
-                    </div>
-                  </div>
-                  <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                    <div className="w-3/4 h-full bg-green-500" />
-                  </div>
-                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section with better spacing */}
-      <section className="py-12 border-y border-white/5 bg-slate-950/50 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <StatItem label="Active Users" value="50k+" />
-            <StatItem label="Problems Solved" value="2.5M+" />
-            <StatItem label="Ladders Completed" value="12k" />
-            <StatItem label="Global Rank" value="#1" />
           </div>
         </div>
       </section>
@@ -126,12 +98,12 @@ export default function Home() {
             <FeatureCard
               icon={<LayoutGrid className="w-8 h-8 text-indigo-400" />}
               title="Unified CP Pulse"
-              description="Get a single view of contest schedules across CF, AtCoder, LeetCode, and CodeChef."
+              description="Get a single view of upcoming competitive programming contests."
             />
             <FeatureCard
               icon={<Zap className="w-8 h-8 text-yellow-400" />}
               title="Blitz-Fast Filters"
-              description="Find problems by rating, topic, or platform in milliseconds with our optimized indexing."
+              description="Find problems by rating, topic, or platform by name, tag or platform."
             />
             <FeatureCard
               icon={<Shield className="w-8 h-8 text-purple-400" />}
@@ -141,15 +113,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </div>
-  );
-}
-
-function StatItem({ label, value }: { label: string, value: string }) {
-  return (
-    <div className="text-center">
-      <div className="text-3xl font-black font-outfit text-white mb-1 tracking-tighter">{value}</div>
-      <div className="text-xs font-bold uppercase tracking-widest text-slate-500">{label}</div>
     </div>
   );
 }

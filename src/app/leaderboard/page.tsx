@@ -2,11 +2,11 @@ import { Trophy, Medal, ArrowUp, ArrowDown, User } from "lucide-react";
 
 export default function LeaderboardPage() {
     const leaders = [
-        { rank: 1, name: "Nithin California ethical hacker", solved: 4502, streak: 120, rating: 3804, avatar: "T" },
-        { rank: 2, name: "AbhinavtheCoder", solved: 3982, streak: 85, rating: 3652, avatar: "B" },
-        { rank: 3, name: "Ganesh the new insta influencer", solved: 3721, streak: 45, rating: 3591, avatar: "R" },
-        { rank: 4, name: "Vikas 1cr package", solved: 3510, streak: 32, rating: 3482, avatar: "K" },
-        { rank: 5, name: "Pranav the AI", solved: 3421, streak: 14, rating: 3421, avatar: "E" },
+        { rank: 1, name: "Sample user 1", solved: 4502, streak: 120, rating: 3804, avatar: "1" },
+        { rank: 2, name: "Sample user 2", solved: 3982, streak: 85, rating: 3652, avatar: "2" },
+        { rank: 3, name: "Sample user 3", solved: 3721, streak: 45, rating: 3591, avatar: "3" },
+        { rank: 4, name: "Sample user 4", solved: 3510, streak: 32, rating: 3482, avatar: "4" },
+        { rank: 5, name: "Sample user 5", solved: 3421, streak: 14, rating: 3421, avatar: "5" },
     ];
 
     return (
@@ -14,11 +14,7 @@ export default function LeaderboardPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
                 <div>
                     <h1 className="text-4xl font-bold font-outfit mb-2">Global Leaderboard</h1>
-                    <p className="text-slate-400">The world's most elite competitive programmers.</p>
-                </div>
-                <div className="flex items-center gap-4 p-2 bg-slate-900 border border-white/10 rounded-2xl">
-                    <button className="px-6 py-2 rounded-xl bg-indigo-600 text-sm font-bold shadow-lg shadow-indigo-500/20">Global</button>
-                    <button className="px-6 py-2 rounded-xl text-slate-400 text-sm font-medium hover:text-white transition-colors">Regional</button>
+                    <p className="text-slate-400">Preview with sample data. Live rankings are not built yet.</p>
                 </div>
             </div>
 
@@ -72,12 +68,6 @@ export default function LeaderboardPage() {
                         ))}
                     </tbody>
                 </table>
-            </div>
-
-            <div className="mt-12 flex items-center justify-center gap-4">
-                <button className="px-6 py-3 rounded-2xl bg-slate-900 border border-white/10 text-slate-400 text-sm font-bold hover:text-white transition-all">
-                    Show More
-                </button>
             </div>
         </div>
     );
