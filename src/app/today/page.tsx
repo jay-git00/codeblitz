@@ -3,6 +3,12 @@
 import { useEffect, useState } from "react";
 import { CfSubmission, Pick, pickThree, solvedKeys, streak, weakTopic } from "@/lib/today";
 
+const levels = [
+    { name: "Just starting", rating: 800 },
+    { name: "Comfortable with basics", rating: 1200 },
+    { name: "Solving regularly", rating: 1600 },
+];
+
 interface Result { handle: string; rating?: number; solved: number; streak: number; weak: string | null; picks: Pick[]; done: string[] }
 
 async function cf(path: string) {
@@ -43,15 +49,48 @@ export default function TodayPage() {
         }
     }
 
+    // For students without a Codeforces account: progress is kept in this browser
+    async function loadGuest(level: number) {
+        setLoading(true);
+        setError("");
+        try {
+            const set = await cf("problemset.problems");
+            const popularity = new Map<string, number>(set.problemStatistics.map((s: { contestId: number; index: string; solvedCount: number }) => [`${s.contestId}${s.index}`, s.solvedCount]));
+            const marked: { key: string; time: number }[] = JSON.parse(localStorage.getItem("guestDone") ?? "[]");
+            const subs: CfSubmission[] = marked.map(m => {
+                const [, contestId, index] = m.key.match(/^(\d+)(.*)$/)!;
+                return { creationTimeSeconds: m.time, verdict: "OK", problem: { contestId: Number(contestId), index, name: "", tags: [] } };
+            });
+            const midnight = new Date().setHours(0, 0, 0, 0) / 1000;
+            const picks = pickThree(set.problems, popularity, subs.filter(s => s.creationTimeSeconds < midnight), level, "guest");
+            const solved = solvedKeys(subs);
+            setResult({ handle: "", rating: level, solved: solved.size, streak: streak(subs), weak: null, picks, done: picks.filter(p => solved.has(p.key)).map(p => p.key) });
+            localStorage.setItem("guestLevel", String(level));
+            localStorage.removeItem("cfHandle");
+        } catch {
+            setResult(null);
+            setError("Could not reach Codeforces. Please try again in a minute.");
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    function markDone(key: string) {
+        const marked = JSON.parse(localStorage.getItem("guestDone") ?? "[]");
+        localStorage.setItem("guestDone", JSON.stringify([...marked, { key, time: Math.floor(Date.now() / 1000) }]));
+        loadGuest(result!.rating!);
+    }
+
     useEffect(() => {
         const saved = localStorage.getItem("cfHandle");
         if (saved) { setHandle(saved); load(saved); }
+        else if (localStorage.getItem("guestLevel")) loadGuest(Number(localStorage.getItem("guestLevel")));
     }, []);
 
     return (
         <div className="pt-28 pb-20 px-4 max-w-3xl mx-auto min-h-screen">
             <h1 className="text-4xl md:text-5xl font-bold font-outfit mb-3">Your 3 problems for today</h1>
-            <p className="text-slate-400 mb-8">Enter your Codeforces handle. No sign-up needed.</p>
+            <p className="text-slate-400 mb-8">Enter your Codeforces handle, or pick your level. No CodeBlitz sign-up needed.</p>
 
             <form onSubmit={e => { e.preventDefault(); if (handle.trim()) load(handle); }} className="flex gap-3 mb-8">
                 <input value={handle} onChange={e => setHandle(e.target.value)} placeholder="Codeforces handle" aria-label="Codeforces handle"
@@ -61,12 +100,24 @@ export default function TodayPage() {
                 </button>
             </form>
 
+            <div className="mb-8">
+                <p className="text-sm text-slate-400 mb-3">New here, with no Codeforces account? Pick your level.</p>
+                <div className="flex flex-wrap gap-3">
+                    {levels.map(l => (
+                        <button key={l.rating} onClick={() => loadGuest(l.rating)} disabled={loading}
+                            className="px-4 py-2 rounded-xl border border-white/10 text-sm font-bold hover:bg-white/5 disabled:opacity-50">
+                            {l.name}
+                        </button>
+                    ))}
+                </div>
+            </div>
+
             {error && <p role="alert" className="mb-6 text-red-400">{error}</p>}
 
             {result && (
                 <>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-                        {[["Rating", result.rating ?? "Unrated"], ["Solved", result.solved], ["Day streak", result.streak], ["Weakest topic", result.weak ?? "Not enough data"]].map(([label, value]) => (
+                        {[[result.handle ? "Rating" : "Level", result.rating ?? "Unrated"], ["Solved", result.solved], ["Day streak", result.streak], ["Weakest topic", result.weak ?? "Not enough data"]].map(([label, value]) => (
                             <div key={label} className="p-4 rounded-2xl bg-slate-900/40 border border-white/5">
                                 <p className="text-xs text-slate-500">{label}</p>
                                 <p className="text-lg font-bold">{value}</p>
@@ -86,9 +137,26 @@ export default function TodayPage() {
                             </a>
                         ))}
                     </div>
+                    {result.handle ? (
                     <button onClick={() => load(result.handle)} disabled={loading} className="mt-5 px-5 py-3 rounded-2xl border border-white/10 text-sm font-bold hover:bg-white/5 disabled:opacity-50">
                         I solved one, update my progress
                     </button>
+                    ) : (
+                        <div className="mt-5 space-y-3">
+                            <div className="flex flex-wrap gap-3">
+                                {result.picks.filter(p => !result.done.includes(p.key)).map(p => (
+                                    <button key={p.key} onClick={() => markDone(p.key)} disabled={loading}
+                                        className="px-4 py-2 rounded-xl border border-white/10 text-sm font-bold hover:bg-white/5 disabled:opacity-50">
+                                        Mark {p.name} done
+                                    </button>
+                                ))}
+                            </div>
+                            <p className="text-sm text-slate-400">
+                                You can read every problem without an account. To submit a solution,{" "}
+                                <a href="https://codeforces.com/register" target="_blank" rel="noopener noreferrer" className="text-indigo-400 underline">create a free Codeforces account</a>, then enter your handle above.
+                            </p>
+                        </div>
+                    )}
                 </>
             )}
         </div>
