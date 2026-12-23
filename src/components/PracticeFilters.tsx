@@ -56,29 +56,6 @@ export function PracticeFilters({
                     </select>
                 </div>
             </div>
-
-            {/* Platform Shortcuts */}
-            <div className="flex flex-wrap gap-3">
-                <PlatformTab label="All Platforms" value="all" active={selectedPlatform === "all"} searchQuery={searchQuery} sort={selectedSort} />
-                <PlatformTab label="Codeforces" value="codeforces" active={selectedPlatform === "codeforces"} searchQuery={searchQuery} sort={selectedSort} />
-                <PlatformTab label="AtCoder" value="atcoder" active={selectedPlatform === "atcoder"} searchQuery={searchQuery} sort={selectedSort} />
-                <PlatformTab label="LeetCode" value="leetcode" active={selectedPlatform === "leetcode"} searchQuery={searchQuery} sort={selectedSort} />
-                <PlatformTab label="CodeChef" value="codechef" active={selectedPlatform === "codechef"} searchQuery={searchQuery} sort={selectedSort} />
-            </div>
         </div>
-    );
-}
-
-export function PlatformTab({ label, value, active, searchQuery, sort }: { label: string; value: string; active: boolean; searchQuery: string; sort: string }) {
-    return (
-        <Link
-            href={`/practice?platform=${value}${searchQuery ? `&q=${searchQuery}` : ''}${sort ? `&sort=${sort}` : ''}`}
-            className={`px-6 py-3 rounded-xl text-sm font-bold transition-all border ${active
-                ? "bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-500/20"
-                : "bg-slate-900/50 border-white/5 text-slate-500 hover:text-white hover:border-white/20"
-                }`}
-        >
-            {label}
-        </Link>
     );
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getProblems, Problem } from "@/lib/problems";
-import { Search, Filter, Star, ChevronRight, Hash, ExternalLink, Trophy } from "lucide-react";
+import { Search, Filter, ChevronRight, Hash, ExternalLink } from "lucide-react";
 import { PracticeFilters } from "@/components/PracticeFilters";
 
 export default async function PracticePage({
@@ -23,7 +23,7 @@ export default async function PracticePage({
                         <h1 className="text-4xl md:text-6xl font-black font-outfit tracking-tighter mb-4 uppercase">
                             The <span className="text-indigo-500">Problemset</span>
                         </h1>
-                        <p className="text-slate-400 text-lg">Curated lists from across the web. Sharpen your skills one problem at a time.</p>
+                        <p className="text-slate-400 text-lg">Problems from Codeforces. Sharpen your skills one problem at a time.</p>
                     </div>
 
                     <div className="flex items-center gap-4">
@@ -35,7 +35,7 @@ export default async function PracticePage({
 
                 {/* Filters and Controls */}
                 <div className="grid lg:grid-cols-4 gap-8">
-                    <div className="lg:col-span-3 space-y-6">
+                    <div className="lg:col-span-4 space-y-6">
                         <PracticeFilters
                             selectedPlatform={selectedPlatform}
                             searchQuery={searchQuery}
@@ -58,9 +58,6 @@ export default async function PracticePage({
                                             <tr key={problem.id} className="hover:bg-indigo-500/[0.03] transition-colors group">
                                                 <td className="px-8 py-6">
                                                     <div className="flex items-start gap-4">
-                                                        <button className="mt-1 text-slate-700 hover:text-yellow-500 transition-colors">
-                                                            <Star className="w-4 h-4" />
-                                                        </button>
                                                         <div>
                                                             <h4 className="font-bold text-slate-200 group-hover:text-white transition-colors text-base">
                                                                 {problem.title}
@@ -107,30 +104,6 @@ export default async function PracticePage({
                             </div>
                         </div>
                     </div>
-
-                    <aside className="space-y-8">
-                        {/* Quick Stats */}
-                        <div className="p-8 rounded-[2.5rem] bg-slate-900/30 border border-white/5 backdrop-blur-sm">
-                            <h3 className="text-lg font-bold font-outfit mb-6 flex items-center gap-3">
-                                <Trophy className="w-5 h-5 text-yellow-500" />
-                                Your Stats
-                            </h3>
-                            <div className="space-y-6">
-                                <div className="flex justify-between items-center">
-                                    <span className="text-slate-500 text-sm font-medium">Solved Overall</span>
-                                    <span className="text-white font-bold">124</span>
-                                </div>
-                                <div className="flex justify-between items-center">
-                                    <span className="text-slate-500 text-sm font-medium">Current Streak</span>
-                                    <span className="text-orange-500 font-bold">7 Days</span>
-                                </div>
-                                <div className="flex justify-between items-center text-sm">
-                                    <span className="text-slate-500">Global Rank</span>
-                                    <span className="text-indigo-400 font-bold">#4,201</span>
-                                </div>
-                            </div>
-                        </div>
-                    </aside>
                 </div>
             </div>
         </div>

@@ -40,7 +40,7 @@ export default function Home() {
               </h1>
 
               <p className="max-w-xl text-xl text-slate-400 leading-relaxed font-inter">
-                Practise competitive programming: browse Codeforces problems, check contest dates and work through starter ladders.
+                Practise competitive programming: browse Codeforces problems, check contest dates and work through starter ladders. <Link href="/product" className="text-indigo-400 underline">Read the product thinking behind it.</Link>
               </p>
 
               <div className="flex flex-wrap items-center gap-6 pt-4">

@@ -52,30 +52,6 @@ export async function getProblems(
         }
     }
 
-    // AtCoder (Mock data - replace with real API if available)
-    if (platform === "all" || platform === "atcoder") {
-        problems.push({
-            id: "abc001_a",
-            title: "Sample AtCoder Problem",
-            platform: "AtCoder",
-            difficulty: 800,
-            tags: ["implementation"],
-            url: "https://atcoder.jp/contests/abc001/tasks/abc001_a",
-        });
-    }
-
-    // LeetCode (Mock data - LeetCode doesn't have a public API)
-    if (platform === "all" || platform === "leetcode") {
-        problems.push({
-            id: "two-sum",
-            title: "Two Sum",
-            platform: "LeetCode",
-            difficulty: 1200,
-            tags: ["array", "hash-table"],
-            url: "https://leetcode.com/problems/two-sum/",
-        });
-    }
-
     // Filter by Search Query
     if (query) {
         const q = query.toLowerCase();
