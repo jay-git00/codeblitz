@@ -19,10 +19,29 @@ export const authOptions: NextAuthOptions = {
         GoogleProvider({
             clientId: process.env.GOOGLE_CLIENT_ID || "",
             clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
+            // The User model requires a unique username
+            profile(p) {
+                return {
+                    id: p.sub,
+                    name: p.name,
+                    email: p.email,
+                    image: p.picture,
+                    username: `${p.email.split("@")[0]}-${p.sub.slice(-6)}`,
+                };
+            },
         }),
         GitHubProvider({
             clientId: process.env.GITHUB_CLIENT_ID || "",
             clientSecret: process.env.GITHUB_CLIENT_SECRET || "",
+            profile(p) {
+                return {
+                    id: String(p.id),
+                    name: p.name || p.login,
+                    email: p.email,
+                    image: p.avatar_url,
+                    username: `${p.login}-${p.id}`,
+                };
+            },
         }),
         CredentialsProvider({
             name: "credentials",
